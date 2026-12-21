@@ -72,14 +72,14 @@ export function createAsciiShader(resolution = new THREE.Vector2(1280, 720)) {
       uDitherStrength: { value: 0.018 },
       uEnabled: { value: 1.0 }
     },
-    vertexShader: \`
+    vertexShader: `
       varying vec2 vUv;
       void main() {
         vUv = uv;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
-    \`,
-    fragmentShader: \`
+    `,
+    fragmentShader: `
       uniform sampler2D tDiffuse;
       uniform sampler2D tChars;
       uniform float uCharCount;
@@ -190,6 +190,6 @@ export function createAsciiShader(resolution = new THREE.Vector2(1280, 720)) {
         vec3 finalColor = mix(darkBg, glyphColor, glyphOpacity);
         gl_FragColor = vec4(finalColor, 1.0);
       }
-    \`
+    `
   };
 }
