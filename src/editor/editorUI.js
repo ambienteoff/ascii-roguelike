@@ -33,6 +33,21 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
       <input id="ed-contrast" type="range" min="0.5" max="2.5" step="0.05" style="width:100%;" />
     </div>
 
+    <div style="margin-bottom:10px;">
+      <label>Чёткость контуров: <span id="ed-edge-val"></span></label>
+      <input id="ed-edge" type="range" min="0" max="2" step="0.05" style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Насыщенность цвета: <span id="ed-color-val"></span></label>
+      <input id="ed-color" type="range" min="0" max="1.5" step="0.05" style="width:100%;" />
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Мягкий дизеринг: <span id="ed-dither-val"></span></label>
+      <input id="ed-dither" type="range" min="0" max="0.08" step="0.002" style="width:100%;" />
+    </div>
+
     <div style="margin-bottom:12px;">
       <button id="ed-toggle-3d" style="width:100%;">Переключить 3D / ASCII</button>
     </div>
@@ -84,6 +99,12 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
   const cellVal = panel.querySelector('#ed-cell-val');
   const contrastInput = panel.querySelector('#ed-contrast');
   const contrastVal = panel.querySelector('#ed-contrast-val');
+  const edgeInput = panel.querySelector('#ed-edge');
+  const edgeVal = panel.querySelector('#ed-edge-val');
+  const colorInput = panel.querySelector('#ed-color');
+  const colorVal = panel.querySelector('#ed-color-val');
+  const ditherInput = panel.querySelector('#ed-dither');
+  const ditherVal = panel.querySelector('#ed-dither-val');
   const scaleInput = panel.querySelector('#ed-scale');
   const scaleVal = panel.querySelector('#ed-scale-val');
   const yInput = panel.querySelector('#ed-y');
@@ -96,6 +117,12 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
     cellVal.textContent = `${cellInput.value}px`;
     contrastInput.value = String(asciiPass.uniforms.uContrast.value);
     contrastVal.textContent = Number(contrastInput.value).toFixed(2);
+    edgeInput.value = String(asciiPass.uniforms.uEdgeStrength.value);
+    edgeVal.textContent = Number(edgeInput.value).toFixed(2);
+    colorInput.value = String(asciiPass.uniforms.uColorStrength.value);
+    colorVal.textContent = Number(colorInput.value).toFixed(2);
+    ditherInput.value = String(asciiPass.uniforms.uDitherStrength.value);
+    ditherVal.textContent = Number(ditherInput.value).toFixed(3);
     scaleInput.value = String(state.scale);
     scaleVal.textContent = state.scale.toFixed(2);
     yInput.value = String(state.offsetY);
@@ -113,6 +140,21 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
 
   contrastInput.addEventListener('input', () => {
     asciiPass.uniforms.uContrast.value = Number(contrastInput.value);
+    syncInputs();
+  });
+
+  edgeInput.addEventListener('input', () => {
+    asciiPass.uniforms.uEdgeStrength.value = Number(edgeInput.value);
+    syncInputs();
+  });
+
+  colorInput.addEventListener('input', () => {
+    asciiPass.uniforms.uColorStrength.value = Number(colorInput.value);
+    syncInputs();
+  });
+
+  ditherInput.addEventListener('input', () => {
+    asciiPass.uniforms.uDitherStrength.value = Number(ditherInput.value);
     syncInputs();
   });
 
@@ -181,7 +223,10 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
       ascii: {
         enabled: asciiPass.uniforms.uEnabled.value > 0.5,
         cellSize: asciiPass.uniforms.uCellSize.value,
-        contrast: asciiPass.uniforms.uContrast.value
+        contrast: asciiPass.uniforms.uContrast.value,
+        edgeStrength: asciiPass.uniforms.uEdgeStrength.value,
+        colorStrength: asciiPass.uniforms.uColorStrength.value,
+        ditherStrength: asciiPass.uniforms.uDitherStrength.value
       },
       playerModel: state
     };
@@ -208,6 +253,9 @@ export function createEditorUI({ asciiPass, onToggleAscii, onModelFile, onTransf
       asciiPass.uniforms.uEnabled.value = cfg.ascii.enabled ? 1.0 : 0.0;
       if (typeof cfg.ascii.cellSize === 'number') asciiPass.uniforms.uCellSize.value = cfg.ascii.cellSize;
       if (typeof cfg.ascii.contrast === 'number') asciiPass.uniforms.uContrast.value = cfg.ascii.contrast;
+      if (typeof cfg.ascii.edgeStrength === 'number') asciiPass.uniforms.uEdgeStrength.value = cfg.ascii.edgeStrength;
+      if (typeof cfg.ascii.colorStrength === 'number') asciiPass.uniforms.uColorStrength.value = cfg.ascii.colorStrength;
+      if (typeof cfg.ascii.ditherStrength === 'number') asciiPass.uniforms.uDitherStrength.value = cfg.ascii.ditherStrength;
     }
     if (cfg?.playerModel) {
       Object.assign(state, cfg.playerModel);
